@@ -36,7 +36,7 @@
                 <artifactId>jreleaser-maven-plugin</artifactId>
                 <version>1.27.0</version>
                 <configuration>
-                    <configFile>jreleaser.yml</configFile>
+                    <configFile>jreleaser.yaml</configFile>
                     <!-- Здесь НЕ должно быть настроек jgitver -->
                 </configuration>
             </plugin>
