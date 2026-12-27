@@ -29,26 +29,15 @@
     </dependencies>
 
     <build>
+        <extensions>
+            <extension>
+                <groupId>fr.brouillard.oss</groupId>
+                <artifactId>jgitver-maven-plugin</artifactId>
+                <version>1.9.0</version>
+            </extension>
+        </extensions>
+
         <plugins>
-
-            <plugin>
-                <artifactId>semver-check-maven-plugin</artifactId>
-                <groupId>io.github.jagodevreede</groupId>
-                <configuration>
-                    <haltOnFailure>true</haltOnFailure>
-                    <outputFileName>nextVersion.txt</outputFileName>
-                </configuration>
-                <executions>
-                    <execution>
-                        <id>check</id>
-                        <phase>verify</phase>
-                        <goals>
-                            <goal>check</goal>
-                        </goals>
-                    </execution>
-                </executions>
-            </plugin>
-
             <!-- 2. Плагин для релиза (только настройки JReleaser) -->
             <plugin>
                 <groupId>org.jreleaser</groupId>
