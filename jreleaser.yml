@@ -1,13 +1,12 @@
 project:
   name: default
-  version: ${project.version}'
+  version: 1.0.1
 
 release:
   github:
     owner: stacenko63
     overwrite: true
     draft: false
-    tagName: 'v${project.version}'
     changelog:
       formatted: ALWAYS
       preset: 'conventional-commits'
