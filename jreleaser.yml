@@ -10,32 +10,32 @@ release:
     tagName: 'v{{projectVersion}}'
     overwrite: true
 
-  # ВАЖНО: changelog ВНУТРИ release
-  changelog:
-    enabled: true           # Явно включаем генерацию
-    formatted: ALWAYS       # Принудительно форматируем даже без тегов
-    format: markdown        # Указываем формат вывода
-    sort: asc
-    filters:
-      exclude:
-        - '^docs:'
-        - '^test:'
-        - '^chore:'
-        - '^style:'
-        - '^ci:'
-        - '^Initial commit$'
-    groups:
-      - title: '🚀 Features'
-        regexp: '^feat.*'
-        order: 100
-      - title: '🐛 Bug Fixes'
-        regexp: '^fix.*'
-        order: 200
-      - title: '💥 Breaking Changes'
-        regexp: 'BREAKING CHANGE:.*'
-        order: 900
-      - title: 'Other'       # Добавляем группу для всего остального
-        order: 999
+# changelog — это отдельная секция ВНЕ release!
+changelog:
+  enabled: true
+  formatted: ALWAYS
+  format: markdown
+  sort: asc
+  filters:
+    exclude:
+      - '^docs:'
+      - '^test:'
+      - '^chore:'
+      - '^style:'
+      - '^ci:'
+      - '^Initial commit$'
+  groups:
+    - title: '🚀 Features'
+      regexp: '^feat.*'
+      order: 100
+    - title: '🐛 Bug Fixes'
+      regexp: '^fix.*'
+      order: 200
+    - title: '💥 Breaking Changes'
+      regexp: 'BREAKING CHANGE:.*'
+      order: 900
+    - title: 'Other'
+      order: 999
 
 distributions:
   - name: my-spring-app
