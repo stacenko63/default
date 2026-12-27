@@ -1,0 +1,34 @@
+jgitver:
+  version: "1.9.0"
+
+  # Отключаем автоматическое добавление номера коммита или хэша в версию
+  useDirty: false
+  useDefaultBranchingPolicy: false
+
+  # Включаем анализ сообщений коммитов
+  useCommitMessagePolicy: true
+
+  # Политика веток: просто разрешаем инкремент, но не диктуем его тип
+  branchPolicies:
+    - pattern: ".*"
+      autoIncrementPolicy: "NONE" # Мы полагаемся только на коммиты
+
+  # Главная часть: правила для коммитов
+  commitMessagePolicies:
+    # 1. BREAKING CHANGE -> MAJOR
+    - pattern: "^[^!]+!: .+|^.*BREAKING CHANGE: .+"
+      autoIncrementPolicy: "MAJOR"
+
+    # 2. feat -> MINOR
+    - pattern: "^feat(\\(.+\\))?!?: .+"
+      autoIncrementPolicy: "MINOR"
+
+    # 3. fix -> PATCH
+    - pattern: "^fix(\\(.+\\))?!?: .+"
+      autoIncrementPolicy: "PATCH"
+
+    # 4. Если коммиты есть, но они не подходят под правила (chore, docs, style)
+    #    то версия не меняется относительно последнего тега,
+    #    но если это первый коммит после тега, можно добавить PATCH
+    - pattern: ".*"
+      autoIncrementPolicy: "NONE"
