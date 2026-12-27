@@ -23,6 +23,7 @@ public class Main {
         // arg — массив аргументов метода (Object[])
 
         // add feature
+        // fix error
 
     }
 }
