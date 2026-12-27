@@ -30,26 +30,33 @@
 
     <build>
         <plugins>
+
+            <plugin>
+                <artifactId>semver-check-maven-plugin</artifactId>
+                <groupId>io.github.jagodevreede</groupId>
+                <configuration>
+                    <haltOnFailure>true</haltOnFailure>
+                    <outputFileName>nextVersion.txt</outputFileName>
+                </configuration>
+                <executions>
+                    <execution>
+                        <id>check</id>
+                        <phase>verify</phase>
+                        <goals>
+                            <goal>check</goal>
+                        </goals>
+                    </execution>
+                </executions>
+            </plugin>
+
+            <!-- 2. Плагин для релиза (только настройки JReleaser) -->
             <plugin>
                 <groupId>org.jreleaser</groupId>
                 <artifactId>jreleaser-maven-plugin</artifactId>
                 <version>1.27.0</version>
-
                 <configuration>
                     <configFile>jreleaser.yml</configFile>
-                </configuration>
-            </plugin>
-            <plugin>
-                <groupId>fr.brouillard.oss</groupId>
-                <artifactId>jgitver-maven-plugin</artifactId>
-                <version>1.9.0</version>
-                <configuration>
-                    <!-- Используем политику ветвления по умолчанию -->
-                    <useDefaultBranchingPolicy>true</useDefaultBranchingPolicy>
-                    <!-- Ветка, из которой делаются релизы (без суффиксов SNAPSHOT) -->
-                    <nonQualifierBranches>main,master</nonQualifierBranches>
-                    <!-- Если хотите строгий SemVer без префиксов v -->
-                    <tagVersionPattern>v?(\d+\.\d+\.\d+)</tagVersionPattern>
+                    <!-- Здесь НЕ должно быть настроек jgitver -->
                 </configuration>
             </plugin>
         </plugins>
