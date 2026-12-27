@@ -22,7 +22,7 @@ public class Main {
         // method — объект Method, представляющий вызываемый метод
         // arg — массив аргументов метода (Object[])
 
-        // add feature
+        // add feature-2
         // fix error
 
     }
