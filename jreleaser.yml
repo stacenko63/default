@@ -1,41 +1,46 @@
 project:
-  name: default # Замените на имя вашего приложения
-  version: '{{projectVersion}}' # Берет версию из pom.xml
+  name: default
+  version: '{{projectVersion}}'
 
 release:
   github:
-    owner: stacenko63 # Ваш GitHub логин
-    name: default        # Имя вашего репозитория
-    token: ${JRELEASER_GITHUB_TOKEN} # Ссылка на переменную окружения
-    tagName: 'v{{projectVersion}}'   # Имя тега, например v1.0.0
-    overwrite: true                  # Разрешить перезапись релиза если он уже есть
+    owner: stacenko63
+    name: default
+    token: ${JRELEASER_GITHUB_TOKEN}
+    tagName: 'v{{projectVersion}}'
+    overwrite: true
+
+  # ВАЖНО: changelog ВНУТРИ release
+  changelog:
+    enabled: true           # Явно включаем генерацию
+    formatted: ALWAYS       # Принудительно форматируем даже без тегов
+    format: markdown        # Указываем формат вывода
+    sort: asc
+    filters:
+      exclude:
+        - '^docs:'
+        - '^test:'
+        - '^chore:'
+        - '^style:'
+        - '^ci:'
+        - '^Initial commit$'
+    groups:
+      - title: '🚀 Features'
+        regexp: '^feat.*'
+        order: 100
+      - title: '🐛 Bug Fixes'
+        regexp: '^fix.*'
+        order: 200
+      - title: '💥 Breaking Changes'
+        regexp: 'BREAKING CHANGE:.*'
+        order: 900
+      - title: 'Other'       # Добавляем группу для всего остального
+        order: 999
 
 distributions:
   - name: my-spring-app
     type: SINGLE_JAR
     artifacts:
-      # Путь к вашему Fat Jar. Проверьте точное имя в папке target!
       - path: 'target/default-{{projectVersion}}.jar'
     extraProperties:
-      skipMavenCentral: true # Мы не публикуем в Central, только в GitHub Releases
-
-# Настройка Changelog на основе Conventional Commits
-changelog:
-  sort: asc
-  filters:
-    exclude:
-      - '^docs:'
-      - '^test:'
-      - '^chore:'
-      - '^style:'
-      - '^ci:'
-  groups:
-    - title: '🚀 Features'
-      regexp: '^feat.*'
-      order: 100
-    - title: '🐛 Bug Fixes'
-      regexp: '^fix.*'
-      order: 200
-    - title: '💥 Breaking Changes'
-      regexp: 'BREAKING CHANGE:.*'
-      order: 900
+      skipMavenCentral: true
