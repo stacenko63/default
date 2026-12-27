@@ -6,42 +6,35 @@ release:
   github:
     owner: stacenko63
     name: default
-    token: ${JRELEASER_GITHUB_TOKEN}
+    token:  # Лучше использовать переменную окружения
 
     changelog:
-      enabled: true
       formatted: ALWAYS
-      sort: ASC
-      skipMergeCommits: true
-
-      # Автоматическая расстановка меток по заголовкам коммитов
+      format: '- {{commitShortHash}} {{commitTitle}}'
       labelers:
-        - label: 'feat'
-          title: '^feat.*'
-        - label: 'fix'
-          title: '^fix.*'
-        - label: 'breaking'
-          body: 'BREAKING CHANGE:.*'
-
-      # Исключаем служебные коммиты
-      excludeLabels:
-        - 'chore'
-        - 'docs'
-        - 'test'
-        - 'style'
-        - 'ci'
-
-      # Настраиваем внешний вид групп
+        - label: 'feature'
+          title: 'Resolves #'
+          body: 'Resolves #'
+        - label: 'issue'
+          title: 'Fixes #'
+          body: 'Fixes #'
+        - label: 'issue'
+          title: 'Relates to #'
+          body: 'Relates to #'
+        - label: 'task'
+          title: '[chore]'
       categories:
         - title: '🚀 Features'
+          key: 'features'
           labels:
-            - 'feat'
-          order: 100
-        - title: '🐛 Bug Fixes'
+            - 'feature'
+        - title: '✅ Issues'
+          key: 'issues'
           labels:
-            - 'fix'
-          order: 200
-        - title: '💥 Breaking Changes'
+            - 'issue'
+        - title: '🧰 Tasks'
+          key: 'tasks'
           labels:
-            - 'breaking'
-          order: 900
+            - 'task'
+      replacers:
+        - search: '\[chore\] '
