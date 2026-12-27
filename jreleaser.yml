@@ -9,31 +9,5 @@ release:
     draft: false
     changelog:
       formatted: ALWAYS
+      preset: 'conventional-commits'
       format: '- {{commitShortHash}} {{commitTitle}}'
-      labelers:
-        - label: 'feature'
-          title: 'Resolves #'
-          body: 'Resolves #'
-        - label: 'issue'
-          title: 'Fixes #'
-          body: 'Fixes #'
-        - label: 'issue'
-          title: 'Relates to #'
-          body: 'Relates to #'
-        - label: 'task'
-          title: '[chore]'
-      categories:
-        - title: '🚀 Features'
-          key: 'features'
-          labels:
-            - 'feature'
-        - title: '✅ Issues'
-          key: 'issues'
-          labels:
-            - 'issue'
-        - title: '🧰 Tasks'
-          key: 'tasks'
-          labels:
-            - 'task'
-      replacers:
-        - search: '\[chore\] '
