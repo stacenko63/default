@@ -7,7 +7,6 @@ release:
     owner: stacenko63
     overwrite: true
     draft: false
-    sign: true
     changelog:
       formatted: ALWAYS
       format: '- {{commitShortHash}} {{commitTitle}}'
