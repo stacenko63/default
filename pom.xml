@@ -35,6 +35,10 @@
                 <artifactId>jreleaser-maven-plugin</artifactId>
                 <version>1.27.0</version>
                 <inherited>false</inherited>
+
+                <configuration>
+                    <configFile>jreleaser.yml</configFile>
+                </configuration>
             </plugin>
         </plugins>
     </build>
