@@ -1,46 +1,47 @@
 project:
   name: default
-  version: '{{projectVersion}}'
+  version: 1.0.0
 
 release:
   github:
     owner: stacenko63
     name: default
     token: ${JRELEASER_GITHUB_TOKEN}
-    tagName: 'v{{projectVersion}}'
-    overwrite: true
 
-# changelog — это отдельная секция ВНЕ release!
-changelog:
-  enabled: true
-  formatted: ALWAYS
-  format: markdown
-  sort: asc
-  filters:
-    exclude:
-      - '^docs:'
-      - '^test:'
-      - '^chore:'
-      - '^style:'
-      - '^ci:'
-      - '^Initial commit$'
-  groups:
-    - title: '🚀 Features'
-      regexp: '^feat.*'
-      order: 100
-    - title: '🐛 Bug Fixes'
-      regexp: '^fix.*'
-      order: 200
-    - title: '💥 Breaking Changes'
-      regexp: 'BREAKING CHANGE:.*'
-      order: 900
-    - title: 'Other'
-      order: 999
+    changelog:
+      enabled: true
+      formatted: ALWAYS
+      sort: ASC
+      skipMergeCommits: true
 
-distributions:
-  - name: my-spring-app
-    type: SINGLE_JAR
-    artifacts:
-      - path: 'target/default-{{projectVersion}}.jar'
-    extraProperties:
-      skipMavenCentral: true
+      # Автоматическая расстановка меток по заголовкам коммитов
+      labelers:
+        - label: 'feat'
+          title: '^feat.*'
+        - label: 'fix'
+          title: '^fix.*'
+        - label: 'breaking'
+          body: 'BREAKING CHANGE:.*'
+
+      # Исключаем служебные коммиты
+      excludeLabels:
+        - 'chore'
+        - 'docs'
+        - 'test'
+        - 'style'
+        - 'ci'
+
+      # Настраиваем внешний вид групп
+      categories:
+        - title: '🚀 Features'
+          labels:
+            - 'feat'
+          order: 100
+        - title: '🐛 Bug Fixes'
+          labels:
+            - 'fix'
+          order: 200
+        - title: '💥 Breaking Changes'
+          labels:
+            - 'breaking'
+          order: 900
